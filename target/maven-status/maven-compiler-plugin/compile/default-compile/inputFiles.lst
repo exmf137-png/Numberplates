@@ -1,0 +1,14 @@
+/workspace/src/main/java/com/acme/alpr/Application.java
+/workspace/src/main/java/com/acme/alpr/alpr/AlprProvider.java
+/workspace/src/main/java/com/acme/alpr/alpr/PlateDetection.java
+/workspace/src/main/java/com/acme/alpr/alpr/PlateRecognizerClient.java
+/workspace/src/main/java/com/acme/alpr/config/AlprProperties.java
+/workspace/src/main/java/com/acme/alpr/domain/EventSource.java
+/workspace/src/main/java/com/acme/alpr/domain/EventType.java
+/workspace/src/main/java/com/acme/alpr/domain/PlateEvent.java
+/workspace/src/main/java/com/acme/alpr/ingest/CameraIngestScheduler.java
+/workspace/src/main/java/com/acme/alpr/repo/PlateEventRepository.java
+/workspace/src/main/java/com/acme/alpr/service/EventService.java
+/workspace/src/main/java/com/acme/alpr/web/api/PlateEventController.java
+/workspace/src/main/java/com/acme/alpr/web/api/PlateEventDto.java
+/workspace/src/main/java/com/acme/alpr/web/ui/UiController.java

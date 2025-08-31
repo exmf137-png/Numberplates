@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:alpr}
+    username: ${POSTGRES_USER:alpr}
+    password: ${POSTGRES_PASSWORD:alpr}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  thymeleaf:
+    cache: false
+
+flyway:
+  enabled: true
+
+alpr:
+  enabled: true
+  poll-interval: PT10S
+  dedup-seconds: 15
+  plate-recognizer:
+    enabled: true
+    api-url: https://api.platerecognizer.com/v1/plate-reader/
+    api-key: ${PLATERECOGNIZER_API_KEY:}
+    min-confidence: 0.75
+    request-timeout-ms: 5000
+  cameras:
+    - id: cam1
+      snapshot-url: ${CAM1_SNAPSHOT_URL:https://placehold.co/800x600.jpg}
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+

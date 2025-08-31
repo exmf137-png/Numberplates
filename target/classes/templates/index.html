@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALPR Events</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <style>
+        .container { max-width: 1100px; margin: 2rem auto; }
+        table { width: 100%; }
+        .meta { color: #666; font-size: .9em; }
+        .tag { padding: 2px 6px; border-radius: 4px; background: #eef; }
+    </style>
+    <script>
+        async function addManual() {
+            const plate = document.getElementById('plate').value;
+            if (!plate) return;
+            await fetch('/api/events?plate=' + encodeURIComponent(plate), { method: 'POST' });
+            location.reload();
+        }
+        async function removeEvent(id) {
+            await fetch('/api/events/' + id, { method: 'DELETE' });
+            location.reload();
+        }
+    </script>
+    </head>
+<body>
+<main class="container">
+    <h2>ALPR události</h2>
+    <p class="meta">Příjezdy a odjezdy; manuální přidání nebo odstranění záznamu.</p>
+
+    <article>
+        <header>
+            <h3>Přidat manuální záznam</h3>
+        </header>
+        <div class="grid">
+            <input id="plate" placeholder="SPZ (např. 1AB2345)" />
+            <button onclick="addManual()">Přidat</button>
+        </div>
+    </article>
+
+    <table role="grid">
+        <thead>
+        <tr>
+            <th>Čas</th>
+            <th>SPZ</th>
+            <th>Typ</th>
+            <th>Zdroj</th>
+            <th>Kamera</th>
+            <th>Conf</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${events}">
+            <td th:text="${#temporals.format(e.timestamp, 'yyyy-MM-dd HH:mm:ssXXX')}"></td>
+            <td><span class="tag" th:text="${e.plate}"></span></td>
+            <td th:text="${e.type}"></td>
+            <td th:text="${e.source}"></td>
+            <td th:text="${e.cameraId}"></td>
+            <td th:text="${e.confidence}"></td>
+            <td><button class="secondary" th:onclick="|removeEvent(${e.id})|">Smazat</button></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <footer class="meta">© ALPR Cloud</footer>
+</main>
+</body>
+</html>
+
