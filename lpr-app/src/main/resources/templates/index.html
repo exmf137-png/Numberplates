@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPR - Přehled</title>
+    <style>
+        body{font-family: system-ui, sans-serif; margin: 2rem;}
+        table{width:100%; border-collapse: collapse; margin-top:1rem}
+        th,td{border:1px solid #ddd; padding:8px}
+        th{background:#f4f4f4; text-align:left}
+        form{display:flex; gap:8px; flex-wrap: wrap}
+        input,select,button{padding:8px}
+    </style>
+    <script>
+        async function createEvent(e){
+            e.preventDefault();
+            const form = e.target;
+            const params = new URLSearchParams(new FormData(form));
+            const res = await fetch('/api/events', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: params});
+            if(res.ok){ location.reload(); } else { alert('Chyba při uložení'); }
+        }
+        async function del(id){
+            const res = await fetch('/api/events/'+id, {method:'DELETE'});
+            if(res.ok){ location.reload(); } else { alert('Chyba při mazání'); }
+        }
+    </script>
+    </head>
+<body>
+<h1>Evidence SPZ</h1>
+
+<section>
+    <h2>Přidat záznam</h2>
+    <form onsubmit="createEvent(event)">
+        <input name="plate" placeholder="SPZ (např. 1AB2345)" required>
+        <select name="type">
+            <option value="ARRIVAL">Příjezd</option>
+            <option value="DEPARTURE">Odjezd</option>
+        </select>
+        <input name="time" type="datetime-local" step="1" placeholder="čas (volitelné)">
+        <input name="source" placeholder="zdroj (volitelné)">
+        <button type="submit">Uložit</button>
+    </form>
+</section>
+
+<section>
+    <h2>Otevřené pobyty</h2>
+    <table>
+        <thead>
+        <tr><th>SPZ</th><th>Příjezd</th><th>Stav</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${openSessions}">
+            <td th:text="${s.plate}">plate</td>
+            <td th:text="${s.arrivalTime}">arrival</td>
+            <td>otevřený</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Události</h2>
+    <table>
+        <thead>
+        <tr><th>ID</th><th>SPZ</th><th>Typ</th><th>Čas</th><th>Zdroj</th><th>Akce</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${events}">
+            <td th:text="${e.id}">1</td>
+            <td th:text="${e.plate}">plate</td>
+            <td th:text="${e.eventType}">ARRIVAL</td>
+            <td th:text="${e.eventTime}">time</td>
+            <td th:text="${e.source}">source</td>
+            <td><button th:attr="onclick=${'del(' + e.id + ')'}">Smazat</button></td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+</body>
+</html>
+
