@@ -1,0 +1,17 @@
+com/acme/alpr/alpr/AlprProvider.class
+com/acme/alpr/alpr/PlateRecognizerClient$ByteArrayResourceWithFilename.class
+com/acme/alpr/ingest/CameraIngestScheduler.class
+com/acme/alpr/domain/EventSource.class
+com/acme/alpr/alpr/PlateDetection.class
+com/acme/alpr/web/api/PlateEventDto.class
+com/acme/alpr/alpr/PlateRecognizerClient.class
+com/acme/alpr/config/AlprProperties$PlateRecognizer.class
+com/acme/alpr/repo/PlateEventRepository.class
+com/acme/alpr/domain/PlateEvent.class
+com/acme/alpr/config/AlprProperties.class
+com/acme/alpr/web/api/PlateEventController.class
+com/acme/alpr/service/EventService.class
+com/acme/alpr/config/AlprProperties$Camera.class
+com/acme/alpr/web/ui/UiController.class
+com/acme/alpr/Application.class
+com/acme/alpr/domain/EventType.class
